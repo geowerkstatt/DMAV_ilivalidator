@@ -245,9 +245,9 @@ IMPORTS OfficialIndexOfLocalities_V1_0;
             !!@ message_it="(GWRC08) Indirizzi identici con differenti EGID/EDID nella MU e nel REA";
             !! Kategorie: modellübergreifend
             !! Umsetzung Phase 3;
-            /* MANDATORY CONSTRAINT GWRC08:
+            MANDATORY CONSTRAINT GWRC08:
                 IliValidGwr_V1_0.expectEgidEdidGWR(EGID,EDID,Elements_V1_0.valuesOfPath("Lokalisation->LokalisationName->Name"), Hausnummer, Zip->ZIP4, Zip->Locality->LocalityName,Elements_V1_0.valuesN("1004;1005"))
-            ; */
+            ;
 
             !!@ name = GWRC09
             !!@ message="(GWRC09) Identischer EGID/EDID mit unterschiedlicher Gebäudeadresse in AV und GWR";
@@ -256,9 +256,9 @@ IMPORTS OfficialIndexOfLocalities_V1_0;
             !!@ message_it="(GWRC09) EGID/EDID identici con differenti indirizzi dell'edificio nella MU e nel REA";
             !! Kategorie: modellübergreifend
             !! Umsetzung Phase 3;
-            /* MANDATORY CONSTRAINT GWRC09:
+            MANDATORY CONSTRAINT GWRC09:
                 IliValidGwr_V1_0.expectAdresseGWR(Elements_V1_0.valuesOfPath("Lokalisation->LokalisationName->Name"), Hausnummer, Zip->ZIP4, Zip->Locality->LocalityName,EGID,EDID,Elements_V1_0.valuesN("1007;1008"))
-            ; */
+            ; 
 
             !!@ name = GWRC10
             !!@ message="(GWRC10) EGID/EDID und Gebäudeadresse bis auf PLZ/Ortschaft in AV und GWR identisch";
