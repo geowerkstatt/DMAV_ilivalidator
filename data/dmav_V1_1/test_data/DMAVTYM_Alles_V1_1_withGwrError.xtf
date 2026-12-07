@@ -315704,7 +315704,7 @@
 				<DMAV_Rohrleitungen_V1_1:Entstehung ili:ref="dfb7ac6b-1016-44f9-95ce-9faf410658ea"></DMAV_Rohrleitungen_V1_1:Entstehung>
 			</DMAV_Rohrleitungen_V1_1:Leitungsobjekt>
 		</DMAV_Rohrleitungen_V1_1:Rohrleitungen>
-<!-- 		<DMAV_FixpunkteAVKategorie3_V1_1:FixpunkteAVKategorie3 ili:bid="1331ee4d-9b33-466e-98a1-82eb52ed9c82">
+ 		<DMAV_FixpunkteAVKategorie3_V1_1:FixpunkteAVKategorie3 ili:bid="1331ee4d-9b33-466e-98a1-82eb52ed9c82">
 			<DMAV_FixpunkteAVKategorie3_V1_1:LFP3Nachfuehrung ili:tid="e0125b0a-e4dc-4050-80b1-c2e3c10fb870">
 				<DMAV_FixpunkteAVKategorie3_V1_1:NBIdent>BE0200000428</DMAV_FixpunkteAVKategorie3_V1_1:NBIdent>
 				<DMAV_FixpunkteAVKategorie3_V1_1:Identifikator>202310011</DMAV_FixpunkteAVKategorie3_V1_1:Identifikator>
@@ -319738,7 +319738,7 @@
 				</DMAV_FixpunkteAVKategorie3_V1_1:Textposition>
 				<DMAV_FixpunkteAVKategorie3_V1_1:Entstehung ili:ref="df419b12-454a-4e3b-a5d8-836cceedaff5"></DMAV_FixpunkteAVKategorie3_V1_1:Entstehung>
 			</DMAV_FixpunkteAVKategorie3_V1_1:LFP3>
-		</DMAV_FixpunkteAVKategorie3_V1_1:FixpunkteAVKategorie3> -->
+		</DMAV_FixpunkteAVKategorie3_V1_1:FixpunkteAVKategorie3>
 		<DMAV_Nomenklatur_V1_1:Nomenklatur ili:bid="1f021f89-505b-419b-80c2-d80130307a8c">
 			<DMAV_Nomenklatur_V1_1:NKNachfuehrung ili:tid="39a2e8ba-5b5a-4aaf-9d8f-be620e5bff17">
 				<DMAV_Nomenklatur_V1_1:NBIdent>BE0200000428</DMAV_Nomenklatur_V1_1:NBIdent>

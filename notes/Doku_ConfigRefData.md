@@ -88,7 +88,60 @@ Die Plain-Config (`DMAV_V1_1_Validierung_Config_plain.ini`) taucht in `ilidata.x
 
 ### `refdata_mapping.xtf`
 
-XTF-Datei im Format `IliVRefData_V1_0`. Definiert pro INTERLIS-Topic, welche Referenzdatei zu laden ist (z.B. Gemeindeliste, Fixpunkte-Referenz, Hoheitsgrenzen). Der Validator nutzt dieses Mapping, wenn Validierungsconstraints `allObjects(>Topic.Class)` aufrufen – er schaut im Mapping nach, woher die Referenzobjekte für das jeweilige Topic zu holen sind.
+XTF-Datei im Format `IliVRefData_V1_0`. Definiert, welche Referenzdateien (z.B. Gemeindeliste, Fixpunkte-Referenz, Hoheitsgrenzen) zu einem Basket der **zu prüfenden** Daten geladen werden. Die geladenen Referenzobjekte stehen danach in Constraints über `ObjectPool_V1_0.allObjects(>Modell.Topic.Klasse)` zur Verfügung.
+
+Jeder `RefData`-Eintrag hat folgende Attribute:
+
+| Attribut | Bedeutung |
+|----------|-----------|
+| `ignore` | `true` = Eintrag wird ignoriert |
+| `topic` | Qualifizierter Name des Topics der **zu prüfenden Daten** (z.B. `DMAV_HoheitsgrenzenAV_V1_0.HoheitsgrenzenAV`), **nicht** des Topics der Referenzdaten. Trennzeichen ist ein Punkt. Fehlt `topic`, gilt der Eintrag für alle Baskets mit dem gegebenen `scope`. |
+| `scope` | z.B. BFS-Nummer, Kantonskürzel oder NBIdent. Wird mit `--scope` verglichen. Fehlt `scope`, gilt der Eintrag für alle Baskets mit dem gegebenen `topic`. |
+| `refdata` | Eine oder mehrere URIs der Referenzdaten, z.B. `ilidata:dmav_Gemeinden95_V1_0` (Lookup in `ilidata.xml`) |
+| `comment` | Freitext |
+
+Mindestens `topic` oder `scope` muss gesetzt sein.
+
+**Beispiel (korrekt):** Gemeinden95 für alle Baskets der Gemeinde 449 laden:
+
+```xml
+<IliVRefData_V1_0:RefData ili:tid="449_1">
+    <IliVRefData_V1_0:ignore>false</IliVRefData_V1_0:ignore>
+    <IliVRefData_V1_0:scope>449</IliVRefData_V1_0:scope>
+    <IliVRefData_V1_0:refdata>ilidata:dmav_Gemeinden95_V1_0</IliVRefData_V1_0:refdata>
+</IliVRefData_V1_0:RefData>
+```
+
+Soll der Eintrag nur für den HoheitsgrenzenAV-Basket gelten, zusätzlich:
+`<IliVRefData_V1_0:topic>DMAV_HoheitsgrenzenAV_V1_0.HoheitsgrenzenAV</IliVRefData_V1_0:topic>`
+
+#### ⚠ Stolperfalle: `topic` mit dem Topic der Referenzdaten
+
+Mit `<topic>Gemeinden95_V1_0:Gemeinden</topic>` (Topic der Referenzdaten und `:` statt `.`) passt der Eintrag auf keinen Basket der zu prüfenden Daten. Die Referenzdaten werden dann **gar nicht geladen**, ohne dass eine Warnung kommt. Folge: `allObjects(...)` liefert eine leere Menge, und Constraints wie CH112352 (`objectCount(filter(allObjects(>Gemeinden95_V1_0.Gemeinden.Gemeinde), ...)) == 1`) schlagen bei **jedem** Objekt fehl (*Unbekannte oder falsche Gemeinde*).
+
+**Erkennen im Log:** Werden die Referenzdaten geladen, erscheint im ersten Validierungsdurchgang die Zeile
+
+```
+Info: search in repository <...> for BID <dmav_Gemeinden95_V1_0>
+```
+
+und mit `--trace` zusätzlich, wie viele Objekte gelesen wurden (z.B. `2139 objects in CLASS Gemeinden95_V1_0.Gemeinden.Gemeinde`). Fehlt die `search in repository`-Zeile für eine erwartete Refdata-ID, greift der Mapping-Eintrag nicht.
+
+#### Platzhalter in `ObjectPool_V1_0.filter`
+
+Im Filter-Ausdruck können Attribute des **gerade geprüften** Objekts mit `{Attributname}` eingesetzt werden. Attributnamen ohne Klammern beziehen sich auf die gefilterten (Referenz-)Objekte. Der Validator setzt Texte in Anführungszeichen, Aufzählungen mit `#` und Zahlen direkt ein. Undefinierte Werte werden zu `UNDEFINED`.
+
+```
+"BFSNr == {BFSNummer} AND Name == {Name}"
+```
+
+Mit `--trace` steht der aufgelöste Ausdruck im Log, z.B.:
+
+```
+Info: evaluateFilter(): Resolved filter expression: BFSNr == 449 AND Name == "Sauge"
+```
+
+So lässt sich prüfen, ob ein fehlschlagender Constraint am Filter oder an fehlenden Referenzdaten liegt.
 
 ---
 
@@ -235,3 +288,29 @@ XTF-Datei     -->  die eigentlichen Daten, die validiert werden
 ```
 
 **Hinweis zu `--scope`:** Fehlt der Parameter, verwendet der Validator keinen Scope-Filter beim Mapping-Lookup — es werden dann nur Mapping-Einträge ohne `scope` berücksichtigt (Catch-all-Einträge). Einträge mit explizitem `scope` (z.B. `scope=446`) werden in diesem Fall ignoriert.
+
+### Bezugsquellen der Referenzdaten
+
+Folgende drei Datenquellen werden generell über Webdienste bezogen:
+* FixpunkteLV_V1_0;                   !! Geobasisdaten ID 53  --> ganze Schweiz
+* KGKCGC_FPDS2_V1_1;                  !! Geobasisdaten ID 54  --> Kantonal
+* HoheitsgrenzenLV_V1_0;              !! Geobasisdaten ID 39  --> ganze Schweiz
+* OfficialIndexOfLocalities_V1_0;     !! Geobasisdaten ID 181 --> ganze Schweiz (!) Datenmenge (!)
+
+#### Download der Webdienstdaten
+
+Quelle: swisstopo, *Geodatenmodell DMAV – Häufig gestellte Fragen*, Stand 01.04.2026, Kapitel 4.8.
+
+Die Bundesdaten werden über **STAC** (data.geo.admin.ch) als Dateien angeboten. Im STAC-Browser das Item öffnen; unter *Assets* sind die Downloaddateien aufgelistet. Die zusätzlich angegebene **API** (`api3.geo.admin.ch/.../identify`) ist eine Punktabfrage (liefert GeoJSON der Objekte an einer Koordinate) und eignet sich nicht für den Download des ganzen Datensatzes.
+
+| Datensatz | Modell | Refdata-Datei im Repo | STAC (Download) | API (Abfrage) |
+|-----------|--------|-----------------------|-----------------|---------------|
+| Fixpunkte LFP1 | `FixpunkteLV_V1_0` | `dmav_V1_1/refdata/FixpunkteLV_V1_0_LFP1.xtf` | [ch.swisstopo.fixpunkte-lfp1](https://data.geo.admin.ch/browser/index.html#/collections/ch.swisstopo.fixpunkte-lfp1/items/fixpunkte-lfp1?.language=en) | [identify LFP1](https://api3.geo.admin.ch/rest/services/all/MapServer/identify?geometry=2580513,1169478&sr=2056&geometryFormat=geojson&geometryType=esriGeometryPoint&imageDisplay=1391,1070,96&layers=all:ch.swisstopo.fixpunkte-lfp1&mapExtent=312250,-77500,1007750,457500&returnGeometry=true&tolerance=5) |
+| Fixpunkte HFP1 | `FixpunkteLV_V1_0` | `dmav_V1_1/refdata/FixpunkteLV_V1_0_HFP1.xtf` | [ch.swisstopo.fixpunkte-hfp1](https://data.geo.admin.ch/browser/index.html#/collections/ch.swisstopo.fixpunkte-hfp1/items/fixpunkte-hfp1?.language=en) | [identify HFP1](https://api3.geo.admin.ch/rest/services/all/MapServer/identify?geometry=2617200,1169800&sr=2056&geometryFormat=geojson&geometryType=esriGeometryPoint&imageDisplay=1391,1070,96&layers=all:ch.swisstopo.fixpunkte-hfp1&mapExtent=312250,-77500,1007750,457500&returnGeometry=true&tolerance=5) |
+| Hoheitsgrenzen (Landesvermessung) | `HoheitsgrenzenLV_V1_0` | `dmav_V1_1/refdata/hoheitsgrenze-landesvermessung_2056.xtf` | [ch.swisstopo.hoheitsgrenze-landesvermessung](https://data.geo.admin.ch/browser/index.html#/collections/ch.swisstopo.hoheitsgrenze-landesvermessung?.language=en) | [identify Hoheitsgrenze](https://api3.geo.admin.ch/rest/services/all/MapServer/identify?geometry=2620000,1089000&sr=2056&geometryFormat=geojson&geometryType=esriGeometryPoint&imageDisplay=1391,1070,96&layers=all:ch.swisstopo.hoheitsgrenze-landesvermessung&mapExtent=312250,-77500,1007750,457500&returnGeometry=true&tolerance=5) |
+| Amtliches Ortschaftenverzeichnis mit PLZ und Perimeter | `OfficialIndexOfLocalities_V1_0` | `dmav_V1_1/refdata/OfficialIndexOfLocalities_V1_0.xtf` | [ch.swisstopo-vd.ortschaftenverzeichnis_plz](https://data.geo.admin.ch/browser/index.html#/collections/ch.swisstopo-vd.ortschaftenverzeichnis_plz/items/ortschaftenverzeichnis_plz?.language=en) | [identify Ortschaftenverzeichnis](https://api3.geo.admin.ch/rest/services/all/MapServer/identify?geometry=2617200,1169800&sr=2056&geometryFormat=geojson&geometryType=esriGeometryPoint&imageDisplay=1391,1070,96&layers=all:ch.swisstopo-vd.ortschaftenverzeichnis_plz&mapExtent=312250,-77500,1007750,457500&returnGeometry=true&tolerance=5) |
+| Fixpunkte AV Kategorie 2 (LFP2, HFP2) | `KGKCGC_FPDS2_V1_1` | `dmav_V1_1/refdata/fpds2_BE.xtf` (Kanton BE) | – (kantonal, siehe unten) | – |
+
+**Fixpunkte Kategorie 2:** Diese Daten liegen in der Zuständigkeit der Kantone und werden **nicht** über data.geo.admin.ch angeboten, sondern über den Geodienst der Kantone ([geodienste.ch](https://www.geodienste.ch)) (FAQ 4.8 / 4.11).
+
+**Aktualität:** Es gibt keine Push-Benachrichtigung bei Aktualisierungen. Das Datum der letzten Aktualisierung steht in den STAC-Metadaten (FAQ 4.7). Die lokalen Refdata-Dateien müssen daher bei Bedarf manuell neu heruntergeladen werden.
