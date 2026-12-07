@@ -25,12 +25,12 @@
            <IliVRefData_V1_0:RefData ili:tid="449_3">
                 <IliVRefData_V1_0:ignore>false</IliVRefData_V1_0:ignore>
                 <IliVRefData_V1_0:scope>449</IliVRefData_V1_0:scope>
-                <IliVRefData_V1_0:refdata>ilidata:dmav_LFP1_V1_0</IliVRefData_V1_0:refdata>
+                <IliVRefData_V1_0:refdata>ilidata:dmav_LFP1_V2_0</IliVRefData_V1_0:refdata>
             </IliVRefData_V1_0:RefData>
            <IliVRefData_V1_0:RefData ili:tid="449_4">
                 <IliVRefData_V1_0:ignore>false</IliVRefData_V1_0:ignore>
                 <IliVRefData_V1_0:scope>449</IliVRefData_V1_0:scope>
-                <IliVRefData_V1_0:refdata>ilidata:dmav_HFP1_V1_0</IliVRefData_V1_0:refdata>
+                <IliVRefData_V1_0:refdata>ilidata:dmav_HFP1_V2_0</IliVRefData_V1_0:refdata>
             </IliVRefData_V1_0:RefData>
            <IliVRefData_V1_0:RefData ili:tid="449_5">
                 <IliVRefData_V1_0:ignore>false</IliVRefData_V1_0:ignore>

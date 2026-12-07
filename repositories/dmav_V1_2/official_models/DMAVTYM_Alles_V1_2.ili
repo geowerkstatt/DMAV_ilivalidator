@@ -10,18 +10,24 @@ INTERLIS 2.4;
 !! CH-3084 Wabern
 !! www.cadastre.ch und www.interlis.ch
 !!
-!! Version: 1 deutsch
-!! Dateiname: DMAVTYM_Alles_V1_1.ili
+!! Version: 1.2 deutsch
+!! Dateiname: DMAVTYM_Alles_V1_2.ili
 !!
 !! Das vorliegende Datenmodell gilt fuer den Bezugsrahmen "Landesvermessung 1903+
 !! (LV95)".
 !!
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
+!! Typ: A=Änderung, E=Ergänzung, L=Löschung
+!!
+!! Version    | Line  | Typ | Bemerkung
+!!------------|-------|-----|-------------------------------------------------------------
+!! 2026-11-01 |     45|  A  | FixpunkteLV_V2_0 
+
 !!@ technicalContact = mailto:dmav@swisstopo.ch
 !!@ furtherInformation = https://www.cadastre-manual.admin.ch/de/modelldokumentation-dmav
-MODEL DMAVTYM_Alles_V1_1 (de)
-  AT "https://models.geo.admin.ch/V_D/" VERSION "2026-01-31" =
+MODEL DMAVTYM_Alles_V1_2 (de)
+  AT "https://models.geo.admin.ch/V_D/" VERSION "2026-11-01" =
   IMPORTS DMAV_Bodenbedeckung_V1_1;
   IMPORTS DMAV_DauerndeBodenverschiebungen_V1_1;
   IMPORTS DMAV_Dienstbarkeitsgrenzen_V1_1;
@@ -36,9 +42,9 @@ MODEL DMAVTYM_Alles_V1_1 (de)
   IMPORTS DMAVSUP_UntereinheitGrundbuch_V1_1;
   
   !! Als Dienst in die Daten der amtlichen Vermessung eingebunden:
-  IMPORTS FixpunkteLV_V1_0;                   !! Geobasisdaten ID 53
+  IMPORTS FixpunkteLV_V2_0;                   !! Geobasisdaten ID 53
   IMPORTS KGKCGC_FPDS2_V1_1;                  !! Geobasisdaten ID 54
   IMPORTS HoheitsgrenzenLV_V1_0;              !! Geobasisdaten ID 39
   IMPORTS OfficialIndexOfLocalities_V1_0;     !! Geobasisdaten ID 181
   
-END DMAVTYM_Alles_V1_1.
+END DMAVTYM_Alles_V1_2.

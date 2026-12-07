@@ -9,8 +9,8 @@ INTERLIS 2.4;
 !! CH-3084 Wabern
 !! www.cadastre.ch und www.interlis.ch
 !!
-!! Version: 1 deutsch
-!! Dateiname: FixpunkteLV_V1_0.ili
+!! Version: 2 deutsch
+!! Dateiname: FixpunkteLV_V2_0.ili
 !!
 !! Das vorliegende Datenmodell gilt fuer den Bezugsrahmen "Landesvermessung 1903+
 !! (LV95)".
@@ -46,15 +46,16 @@ INTERLIS 2.4;
 !! Version    | Who       | Modification
 !!------------------------------------------------------------------------------
 !! 2025-04-10 | swisstopo | Added FINAL-Condition to all TOPIC and CLASS
+!! 2026-11-05 | swisstopo | Each CLASS is now in its own TOPIC / BASKET
 !!
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-MODEL FixpunkteLV_V1_0 (de)
-  AT "https://models.geo.admin.ch/Swisstopo/" VERSION "2025-04-10" =
+MODEL FixpunkteLV_V2_0 (de)
+  AT "https://models.geo.admin.ch/Swisstopo/" VERSION "2026-11-05" =
   IMPORTS GeometryCHLV95_V2;
   IMPORTS DMAVTYM_Geometrie_V1_0;
   IMPORTS DMAVTYM_Qualitaet_V1_0;
 
-  TOPIC FixpunkteLV (FINAL) =
+  TOPIC FixpunkteLV_LFP1 (FINAL) =
     BASKET OID AS INTERLIS.UUIDOID;
     OID AS INTERLIS.UUIDOID;
 
@@ -77,6 +78,12 @@ MODEL FixpunkteLV_V1_0 (de)
       MANDATORY CONSTRAINT DEFINED(Hoehengeometrie)==DEFINED(IstHoehenzuverlaessig);
     END LFP1;
 
+  END FixpunkteLV_LFP1;
+
+  TOPIC FixpunkteLV_HFP1 (FINAL) =
+    BASKET OID AS INTERLIS.UUIDOID;
+    OID AS INTERLIS.UUIDOID;
+
     CLASS HFP1 (FINAL) =
       NBIDENT: MANDATORY TEXT*12;
       Nummer: MANDATORY TEXT*12;
@@ -96,6 +103,12 @@ MODEL FixpunkteLV_V1_0 (de)
       Begehbar: BOOLEAN;
     END HFP1;
 
+  END FixpunkteLV_HFP1;
+
+  TOPIC FixpunkteLV_LSN (FINAL) =
+    BASKET OID AS INTERLIS.UUIDOID;
+    OID AS INTERLIS.UUIDOID;
+
     CLASS LSN (FINAL) =
       Nummer: MANDATORY TEXT*12;
       Geometrie: MANDATORY GeometryCHLV95_V2.Coord2;
@@ -109,6 +122,6 @@ MODEL FixpunkteLV_V1_0 (de)
       Ordnung (FINAL): (Absolutstation, Ordnung1, Ordnung2, Ordnung3, Exzenter_Absolutstation);
     END LSN;
 
-  END FixpunkteLV;
+  END FixpunkteLV_LSN;
  
-END FixpunkteLV_V1_0.
+END FixpunkteLV_V2_0.

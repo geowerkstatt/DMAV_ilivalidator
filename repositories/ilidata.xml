@@ -8,24 +8,24 @@
   <DATASECTION>
     <DatasetIdx16.DataIndex BID="b0">
       <DatasetIdx16.DataIndex.DatasetMetadata TID="1">
-        <id>dmav_v1_1_plain</id>
+        <id>dmav_v1_2_plain</id>
         <version>1.0.0</version>
-        <publishingDate>2026-06-08</publishingDate>
+        <publishingDate>2026-12-07</publishingDate>
         <owner>mailto:info@geow.ch</owner>
         <title>
           <DatasetIdx16.MultilingualText>
             <LocalisedText>
               <DatasetIdx16.LocalisedText>
                 <Language>de</Language>
-                <Text>DMAV V1.1</Text>
+                <Text>DMAV V1.2</Text>
               </DatasetIdx16.LocalisedText>
               <DatasetIdx16.LocalisedText>
                 <Language>fr</Language>
-                <Text>DMAV V1.1</Text>
+                <Text>DMAV V1.2</Text>
               </DatasetIdx16.LocalisedText>
               <DatasetIdx16.LocalisedText>
                 <Language>it</Language>
-                <Text>DMAV V1.1</Text>
+                <Text>DMAV V1.2</Text>
               </DatasetIdx16.LocalisedText>
             </LocalisedText>
           </DatasetIdx16.MultilingualText>
@@ -40,31 +40,31 @@
             <fileFormat>text/plain</fileFormat>
             <file>
               <DatasetIdx16.File>
-                <path>dmav_V1_1/DMAV_V1_1_Validierung_Config_plain.ini</path>
+                <path>dmav_V1_2/DMAV_V1_2_Validierung_Config_plain.ini</path>
               </DatasetIdx16.File>
             </file>
           </DatasetIdx16.DataFile>
         </files>
       </DatasetIdx16.DataIndex.DatasetMetadata>
       <DatasetIdx16.DataIndex.DatasetMetadata TID="2">
-        <id>dmav_v1_1_with_additional_rules</id>
+        <id>dmav_v1_2_with_additional_rules</id>
         <version>1.0.0</version>
-        <publishingDate>2026-06-08</publishingDate>
+        <publishingDate>2026-12-07</publishingDate>
         <owner>mailto:info@geow.ch</owner>
         <title>
           <DatasetIdx16.MultilingualText>
             <LocalisedText>
               <DatasetIdx16.LocalisedText>
                 <Language>de</Language>
-                <Text>DMAV V1.1 mit Zusatzregeln</Text>
+                <Text>DMAV V1.2 mit Zusatzregeln</Text>
               </DatasetIdx16.LocalisedText>
               <DatasetIdx16.LocalisedText>
                 <Language>fr</Language>
-                <Text>DMAV V1.1 avec des règles supplémentaires</Text>
+                <Text>DMAV V1.2 avec des règles supplémentaires</Text>
               </DatasetIdx16.LocalisedText>
               <DatasetIdx16.LocalisedText>
                 <Language>it</Language>
-                <Text>DMAV V1.1 con regole aggiuntive</Text>
+                <Text>DMAV V1.2 con regole aggiuntive</Text>
               </DatasetIdx16.LocalisedText>
             </LocalisedText>
           </DatasetIdx16.MultilingualText>
@@ -79,16 +79,16 @@
             <fileFormat>text/plain</fileFormat>
             <file>
               <DatasetIdx16.File>
-                <path>dmav_V1_1/DMAV_V1_1_Validierung_MetaConfig_with_additional_rules.ini</path>
+                <path>dmav_V1_2/DMAV_V1_2_Validierung_MetaConfig_with_additional_rules.ini</path>
               </DatasetIdx16.File>
             </file>
           </DatasetIdx16.DataFile>
         </files>
       </DatasetIdx16.DataIndex.DatasetMetadata>
       <DatasetIdx16.DataIndex.DatasetMetadata TID="11">
-        <id>config_dmav_v1_1_plain</id>
+        <id>config_dmav_v1_2_plain</id>
         <version>1.0.0</version>
-        <publishingDate>2026-06-08</publishingDate>
+        <publishingDate>2026-12-07</publishingDate>
         <owner>mailto:info@geow.ch</owner>
         <categories>
           <DatasetIdx16.Code_>
@@ -100,16 +100,16 @@
             <fileFormat>text/plain</fileFormat>
             <file>
               <DatasetIdx16.File>
-                <path>dmav_V1_1/DMAV_V1_1_Validierung_Config_plain.ini</path>
+                <path>dmav_V1_2/DMAV_V1_2_Validierung_Config_plain.ini</path>
               </DatasetIdx16.File>
             </file>
           </DatasetIdx16.DataFile>
         </files>
       </DatasetIdx16.DataIndex.DatasetMetadata>
       <DatasetIdx16.DataIndex.DatasetMetadata TID="21">
-        <id>config_dmav_v1_1_with_additional_rules</id>
+        <id>config_dmav_v1_2_with_additional_rules</id>
         <version>1.0.0</version>
-        <publishingDate>2026-06-08</publishingDate>
+        <publishingDate>2026-12-07</publishingDate>
         <owner>mailto:info@geow.ch</owner>
         <categories>
           <DatasetIdx16.Code_>
@@ -121,7 +121,7 @@
             <fileFormat>text/plain</fileFormat>
             <file>
               <DatasetIdx16.File>
-                <path>dmav_V1_1/DMAV_V1_1_Validierung_Config_with_additional_rules.ini</path>
+                <path>dmav_V1_2/DMAV_V1_2_Validierung_Config_with_additional_rules.ini</path>
               </DatasetIdx16.File>
             </file>
           </DatasetIdx16.DataFile>
@@ -155,7 +155,7 @@
             <fileFormat>application/interlis+xml;version=2.4</fileFormat>
             <file>
               <DatasetIdx16.File>
-                <path>dmav_V1_1/refdata/hoheitsgrenze-landesvermessung_2056.xtf</path>
+                <path>dmav_V1_2/refdata/hoheitsgrenze-landesvermessung_2056.xtf</path>
               </DatasetIdx16.File>
             </file>
           </DatasetIdx16.DataFile>
@@ -194,21 +194,21 @@
             <fileFormat>application/interlis+xml;version=2.4</fileFormat>
             <file>
               <DatasetIdx16.File>
-                <path>dmav_V1_1/refdata/Gemeinden95_2_4.xtf</path>
+                <path>dmav_V1_2/refdata/Gemeinden95_2_4.xtf</path>
               </DatasetIdx16.File>
             </file>
           </DatasetIdx16.DataFile>
         </files>
       </DatasetIdx16.DataIndex.DatasetMetadata>
      <DatasetIdx16.DataIndex.DatasetMetadata TID="93">
-        <id>dmav_LFP1_V1_0</id>
-        <version>2026-06-08</version>
+        <id>dmav_LFP1_V2_0</id>
+        <version>2026-12-07</version>
         <owner>mailto:info@geow.ch</owner>
         <title>
           <DatasetIdx16.MultilingualText>
             <LocalisedText>
               <DatasetIdx16.LocalisedText>
-                <Text>Datensatz LFP1_V1_0</Text>
+                <Text>Datensatz FixpunkteLV_V2_0 LFP1</Text>
               </DatasetIdx16.LocalisedText>
             </LocalisedText>
           </DatasetIdx16.MultilingualText>
@@ -218,7 +218,7 @@
             <LocalisedText>
               <DatasetIdx16.LocalisedMText>
                 <Language>de</Language>
-                <Text>Datensatz LFP1_V1_0</Text>
+                <Text>Datensatz FixpunkteLV_V2_0 LFP1</Text>
               </DatasetIdx16.LocalisedMText>
             </LocalisedText>
           </DatasetIdx16.MultilingualMText>
@@ -233,21 +233,21 @@
             <fileFormat>application/interlis+xml;version=2.4</fileFormat>
             <file>
               <DatasetIdx16.File>
-                <path>dmav_V1_1/refdata/FixpunkteLV_V1_0_LFP1.xtf</path>
+                <path>dmav_V1_2/refdata/FixpunkteLV_V2_0_LFP1.xtf</path>
               </DatasetIdx16.File>
             </file>
           </DatasetIdx16.DataFile>
         </files>
       </DatasetIdx16.DataIndex.DatasetMetadata>
      <DatasetIdx16.DataIndex.DatasetMetadata TID="94">
-        <id>dmav_HFP1_V1_0</id>
-        <version>2026-06-08</version>
+        <id>dmav_HFP1_V2_0</id>
+        <version>2026-12-07</version>
         <owner>mailto:info@geow.ch</owner>
         <title>
           <DatasetIdx16.MultilingualText>
             <LocalisedText>
               <DatasetIdx16.LocalisedText>
-                <Text>Datensatz HFP1_V1_0</Text>
+                <Text>Datensatz FixpunkteLV_V2_0 HFP1</Text>
               </DatasetIdx16.LocalisedText>
             </LocalisedText>
           </DatasetIdx16.MultilingualText>
@@ -257,7 +257,7 @@
             <LocalisedText>
               <DatasetIdx16.LocalisedMText>
                 <Language>de</Language>
-                <Text>Datensatz HFP1_V1_0</Text>
+                <Text>Datensatz FixpunkteLV_V2_0 HFP1</Text>
               </DatasetIdx16.LocalisedMText>
             </LocalisedText>
           </DatasetIdx16.MultilingualMText>
@@ -272,7 +272,7 @@
             <fileFormat>application/interlis+xml;version=2.4</fileFormat>
             <file>
               <DatasetIdx16.File>
-                <path>dmav_V1_1/refdata/FixpunkteLV_V1_0_HFP1.xtf</path>
+                <path>dmav_V1_2/refdata/FixpunkteLV_V2_0_HFP1.xtf</path>
               </DatasetIdx16.File>
             </file>
           </DatasetIdx16.DataFile>
@@ -311,7 +311,7 @@
             <fileFormat>application/interlis+xml;version=2.4</fileFormat>
             <file>
               <DatasetIdx16.File>
-                <path>dmav_V1_1/refdata/OfficialIndexOfLocalities_V1_0.xtf</path>
+                <path>dmav_V1_2/refdata/OfficialIndexOfLocalities_V1_0.xtf</path>
               </DatasetIdx16.File>
             </file>
           </DatasetIdx16.DataFile>
@@ -350,7 +350,7 @@
             <fileFormat>application/interlis+xml;version=2.4</fileFormat>
             <file>
               <DatasetIdx16.File>
-                <path>dmav_V1_1/refdata/fpds2_BE.xtf</path>
+                <path>dmav_V1_2/refdata/fpds2_BE.xtf</path>
               </DatasetIdx16.File>
             </file>
           </DatasetIdx16.DataFile>

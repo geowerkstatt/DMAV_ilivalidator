@@ -7,9 +7,9 @@ Der ilivalidator wird mit einer MetaConfig-Datei gestartet. Diese orchestriert a
 ```
 Kommandozeile
   --metaConfig  -->  MetaConfig_with_additional_rules.ini
-                         |-- models        --> DMAVTYM_Alles_V1_1
+                         |-- models        --> DMAVTYM_Alles_V1_2
                          |                     Gefunden via ilimodels.xml
-                         |-- config        --> ilidata:config_dmav_v1_1_with_additional_rules
+                         |-- config        --> ilidata:config_dmav_v1_2_with_additional_rules
                          |                     Lookup in ilidata.xml
                          |                     --> Config_with_additional_rules.ini (diese Datei)
                          |-- allObjectsAccessible=true
@@ -24,7 +24,7 @@ Kommandozeile
 
 ### `ilimodels.xml`
 
-Verzeichnis aller INTERLIS-Modelle (`.ili`-Dateien) im lokalen Repository. Der Validator sucht hier nach Modellnamen (z.B. `DMAVTYM_Alles_V1_1`, `DMAV_V1_1_Bodenbedeckung_Validierung`) und erhält den zugehörigen Dateipfad. Diese Datei wird **nicht manuell bearbeitet** – sie wird mit `ilimanager` generiert.
+Verzeichnis aller INTERLIS-Modelle (`.ili`-Dateien) im lokalen Repository. Der Validator sucht hier nach Modellnamen (z.B. `DMAVTYM_Alles_V1_2`, `DMAV_V1_1_Bodenbedeckung_Validierung`) und erhält den zugehörigen Dateipfad. Diese Datei wird **nicht manuell bearbeitet** – sie wird mit `ilimanager` generiert.
 
 ### `ilidata.xml`
 
@@ -34,48 +34,48 @@ Verzeichnis aller Datensätze im Repository: Konfigurationen, Referenzdaten, Map
 
 | `id` (TID) | Typ | Dateipfad |
 |-----------|-----|-----------|
-| `dmav_v1_1_plain` (1) | `metaconfig` | `dmav_V1_1/DMAV_V1_1_Validierung_Config_plain.ini` |
-| `dmav_v1_1_with_additional_rules` (2) | `metaconfig` | `dmav_V1_1/DMAV_V1_1_Validierung_MetaConfig_with_additional_rules.ini` |
-| `config_dmav_v1_1_plain` (11) | `ilivalidatorconfig` | `dmav_V1_1/DMAV_V1_1_Validierung_Config_plain.ini` |
-| `config_dmav_v1_1_with_additional_rules` (21) | `ilivalidatorconfig` | `dmav_V1_1/DMAV_V1_1_Validierung_Config_with_additional_rules.ini` |
+| `dmav_v1_2_plain` (1) | `metaconfig` | `dmav_V1_2/DMAV_V1_2_Validierung_Config_plain.ini` |
+| `dmav_v1_2_with_additional_rules` (2) | `metaconfig` | `dmav_V1_2/DMAV_V1_2_Validierung_MetaConfig_with_additional_rules.ini` |
+| `config_dmav_v1_2_plain` (11) | `ilivalidatorconfig` | `dmav_V1_2/DMAV_V1_2_Validierung_Config_plain.ini` |
+| `config_dmav_v1_2_with_additional_rules` (21) | `ilivalidatorconfig` | `dmav_V1_2/DMAV_V1_2_Validierung_Config_with_additional_rules.ini` |
 | `dmav_refdata_mapping` (99) | `refDataMapping` | `refdata_mapping.xtf` |
-| `dmav_Gemeinden95_V1_0` (92) | `referenceData` | `dmav_V1_1/refdata/Gemeinden95_2_4.xtf` |
-| `dmav_LFP1_V1_0` (93) | `referenceData` | `dmav_V1_1/refdata/FixpunkteLV_V1_0_LFP1.xtf` |
-| `dmav_HFP1_V1_0` (94) | `referenceData` | `dmav_V1_1/refdata/FixpunkteLV_V1_0_HFP1.xtf` |
-| `dmav_OfficialIndesOfLocalities` (95) | `referenceData` | `dmav_V1_1/refdata/OfficialIndexOfLocalities_V1_0.xtf` |
-| `dmav_LFP2_BE` (96) | `referenceData` | `dmav_V1_1/refdata/fpds2_BE.xtf` |
-| `dmav_LFP3_449` (97) | `referenceData` | `dmav_V1_1/refdata/449_FixpunkteKategorie3.xtf` |
-| `dmav_v1_10_hoheitsgrenzen_lv` (91) | *(kein Typ)* | `dmav_V1_1/refdata/hoheitsgrenze-landesvermessung_2056.xtf` |
+| `dmav_Gemeinden95_V1_0` (92) | `referenceData` | `dmav_V1_2/refdata/Gemeinden95_2_4.xtf` |
+| `dmav_LFP1_V2_0` (93) | `referenceData` | `dmav_V1_2/refdata/FixpunkteLV_V2_0_LFP1.xtf` |
+| `dmav_HFP1_V2_0` (94) | `referenceData` | `dmav_V1_2/refdata/FixpunkteLV_V2_0_HFP1.xtf` |
+| `dmav_OfficialIndesOfLocalities` (95) | `referenceData` | `dmav_V1_2/refdata/OfficialIndexOfLocalities_V1_0.xtf` |
+| `dmav_LFP2_BE` (96) | `referenceData` | `dmav_V1_2/refdata/fpds2_BE.xtf` |
+| `dmav_LFP3_449` (97) | `referenceData` | `dmav_V1_2/refdata/449_FixpunkteKategorie3.xtf` |
+| `dmav_v1_10_hoheitsgrenzen_lv` (91) | *(kein Typ)* | `dmav_V1_2/refdata/hoheitsgrenze-landesvermessung_2056.xtf` |
 
 #### Wie MetaConfig und Config-INI gegenseitig aufeinander verweisen
 
 Der Schlüssel zum Verständnis: **beide INI-Dateien sind je zweimal in `ilidata.xml` registriert** — einmal als `metaconfig` (für den Einstieg über `--metaConfig`) und einmal als `ilivalidatorconfig` (für die interne Referenz via `config=ilidata:...`).
 
-**Einstieg über `--metaConfig ilidata:dmav_v1_1_with_additional_rules`:**
+**Einstieg über `--metaConfig ilidata:dmav_v1_2_with_additional_rules`:**
 
 ```
---metaConfig ilidata:dmav_v1_1_with_additional_rules
+--metaConfig ilidata:dmav_v1_2_with_additional_rules
          |
-         | ilidata.xml lookup: id=dmav_v1_1_with_additional_rules
+         | ilidata.xml lookup: id=dmav_v1_2_with_additional_rules
          |   Typ: metaconfig
-         |   Pfad: dmav_V1_1/DMAV_V1_1_Validierung_MetaConfig_with_additional_rules.ini
+         |   Pfad: dmav_V1_2/DMAV_V1_2_Validierung_MetaConfig_with_additional_rules.ini
          v
 MetaConfig_with_additional_rules.ini wird geladen
          |
-         | Parameter: config=ilidata:config_dmav_v1_1_with_additional_rules
+         | Parameter: config=ilidata:config_dmav_v1_2_with_additional_rules
          |
-         | ilidata.xml lookup: id=config_dmav_v1_1_with_additional_rules
+         | ilidata.xml lookup: id=config_dmav_v1_2_with_additional_rules
          |   Typ: ilivalidatorconfig
-         |   Pfad: dmav_V1_1/DMAV_V1_1_Validierung_Config_with_additional_rules.ini
+         |   Pfad: dmav_V1_2/DMAV_V1_2_Validierung_Config_with_additional_rules.ini
          v
 Config_with_additional_rules.ini wird geladen (Fehlermeldungen, bannedBaskets, ...)
 ```
 
 **Warum dieselbe Datei manchmal mit zwei verschiedenen IDs registriert ist:**
 
-Die Plain-Config (`DMAV_V1_1_Validierung_Config_plain.ini`) taucht in `ilidata.xml` gleich zweimal auf:
-- Als `dmav_v1_1_plain` (Typ `metaconfig`): für den direkten Aufruf `--metaConfig ilidata:dmav_v1_1_plain` — der Validator behandelt sie dann direkt als MetaConfig und liest alle Sektionen darin.
-- Als `config_dmav_v1_1_plain` (Typ `ilivalidatorconfig`): für die interne Referenz `config=ilidata:config_dmav_v1_1_plain` aus einer MetaConfig heraus.
+Die Plain-Config (`DMAV_V1_2_Validierung_Config_plain.ini`) taucht in `ilidata.xml` gleich zweimal auf:
+- Als `dmav_v1_2_plain` (Typ `metaconfig`): für den direkten Aufruf `--metaConfig ilidata:dmav_v1_2_plain` — der Validator behandelt sie dann direkt als MetaConfig und liest alle Sektionen darin.
+- Als `config_dmav_v1_2_plain` (Typ `ilivalidatorconfig`): für die interne Referenz `config=ilidata:config_dmav_v1_2_plain` aus einer MetaConfig heraus.
 
 **Zusammenfassung der Typen:**
 
@@ -145,17 +145,16 @@ So lässt sich prüfen, ob ein fehlschlagender Constraint am Filter oder an fehl
 
 ---
 
-## MetaConfig: `DMAV_V1_1_Validierung_MetaConfig_with_additional_rules.ini`
+## MetaConfig: `DMAV_V1_2_Validierung_MetaConfig_with_additional_rules.ini`
 
 ```ini
 [CONFIGURATION]
 
 [ch.ehi.ilivalidator]
-models=DMAVTYM_Alles_V1_1
-config=ilidata:config_dmav_v1_1_with_additional_rules
+models=DMAVTYM_Alles_V1_2
+config=ilidata:config_dmav_v1_2_with_additional_rules
 allObjectsAccessible=true
-#refmapping=ilidata:dmav_refdata_mapping
-#bannedBaskets=DMAV_FixpunkteAVKategorie3_V1_1.FixpunkteAVKategorie3
+skipBaskets=FixpunkteLV_V2_0.FixpunkteLV_LFP1;FixpunkteLV_V2_0.FixpunkteLV_HFP1;FixpunkteLV_V2_0.FixpunkteLV_LSN
 ```
 
 ### Sektion `[CONFIGURATION]`
@@ -166,15 +165,16 @@ Leer – aber das Vorhandensein dieser Sektion ist wichtig: Sie erzwingt den vol
 
 | Parameter | Wert | Wirkung |
 |-----------|------|---------|
-| `models` | `DMAVTYM_Alles_V1_1` | Das zu validierende INTERLIS-Modell. Der Validator lädt dieses Modell und alle Abhängigkeiten via `ilimodels.xml`. |
-| `config` | `ilidata:config_dmav_v1_1_with_additional_rules` | Referenz auf die Config-Datei. Wird als ilidata-Lookup aufgelöst: `ilidata.xml` → `DMAV_V1_1_Validierung_Config_with_additional_rules.ini`. |
+| `models` | `DMAVTYM_Alles_V1_2` | Das zu validierende INTERLIS-Modell. Der Validator lädt dieses Modell und alle Abhängigkeiten via `ilimodels.xml`. |
+| `config` | `ilidata:config_dmav_v1_2_with_additional_rules` | Referenz auf die Config-Datei. Wird als ilidata-Lookup aufgelöst: `ilidata.xml` → `DMAV_V1_2_Validierung_Config_with_additional_rules.ini`. |
 | `allObjectsAccessible` | `true` | Alle Objekte gelten als vollständig im Transfer vorhanden. Ermöglicht Existenz-Constraints (z.B. Referenzprüfungen mit `allObjects()`). Ohne diesen Parameter werden solche Constraints übersprungen. |
 | `refmapping` | Dateipfad | Pfad zur Referenzdaten-Mapping-Datei (`refdata_mapping.xtf`). **Wichtig:** Der Wert muss ein direkter Dateipfad sein – `ilidata:`-Referenzen werden für diesen Parameter nicht aufgelöst. Alternativ per Kommandozeile mit `--refmapping` übergeben. |
 | `bannedBaskets` | `<Modell.Topic>` | Basket, der im XTF-Transfer **verboten** ist. Ist er vorhanden, wird ein Fehler ausgegeben. Kann alternativ auch in der Config-Datei im `["PARAMETER"]`-Abschnitt gesetzt werden (ist dann äquivalent). |
+| `skipBaskets` | `<Modell.Topic>[;...]` | Baskets, die beim Lesen des Transfers **übersprungen** werden. Gesetzt für die drei FixpunkteLV_V2_0-Topics: allfällig mitgelieferte LFP1/HFP1/LSN werden ignoriert, massgebend sind die Referenzdaten. |
 
 ---
 
-## Config: `DMAV_V1_1_Validierung_Config_with_additional_rules.ini`
+## Config: `DMAV_V1_2_Validierung_Config_with_additional_rules.ini`
 
 ### Sektion `["PARAMETER"]`
 
@@ -257,13 +257,13 @@ In der Config-Datei sind Fehlermeldungen für folgende Themenblöcke definiert:
 ## Validator-Aufruf (Kommandozeile)
 
 ```
-java -jar ./ilitools/ilivalidator-1.15.1-INTERNAL-GEOWERKSTATT-SNAPSHOT.jar \
-  --metaConfig  c:\...\repositories\dmav_V1_1\DMAV_V1_1_Validierung_MetaConfig_with_additional_rules.ini \
+java -jar ./ilitools/ilivalidator-1.15.2-INTERNAL-GEOWERKSTATT-SNAPSHOT.jar \
+  --metaConfig  c:\...\repositories\dmav_V1_2\DMAV_V1_2_Validierung_MetaConfig_with_additional_rules.ini \
   --refmapping  C:\...\repositories\refdata_mapping.xtf \
-  --log         c:\...\data\dmav_V1_1\test_data\logs\DMAVTYM_Alles_V1_1.log \
+  --log         c:\...\data\dmav_V1_2\test_data\logs\DMAVTYM_Alles_V1_2.log \
   --scope       446 \
   --modeldir    c:\...\repositories \
-                c:\...\data\dmav_V1_1\test_data\DMAVTYM_Alles_V1_1_withError.xtf
+                c:\...\data\dmav_V1_2\test_data\DMAVTYM_Alles_V1_2_withError.xtf
 ```
 
 ### Parameter im Detail
@@ -292,7 +292,7 @@ XTF-Datei     -->  die eigentlichen Daten, die validiert werden
 ### Bezugsquellen der Referenzdaten
 
 Folgende drei Datenquellen werden generell über Webdienste bezogen:
-* FixpunkteLV_V1_0;                   !! Geobasisdaten ID 53  --> ganze Schweiz
+* FixpunkteLV_V2_0;                   !! Geobasisdaten ID 53  --> ganze Schweiz
 * KGKCGC_FPDS2_V1_1;                  !! Geobasisdaten ID 54  --> Kantonal
 * HoheitsgrenzenLV_V1_0;              !! Geobasisdaten ID 39  --> ganze Schweiz
 * OfficialIndexOfLocalities_V1_0;     !! Geobasisdaten ID 181 --> ganze Schweiz (!) Datenmenge (!)
@@ -305,11 +305,13 @@ Die Bundesdaten werden über **STAC** (data.geo.admin.ch) als Dateien angeboten.
 
 | Datensatz | Modell | Refdata-Datei im Repo | STAC (Download) | API (Abfrage) |
 |-----------|--------|-----------------------|-----------------|---------------|
-| Fixpunkte LFP1 | `FixpunkteLV_V1_0` | `dmav_V1_1/refdata/FixpunkteLV_V1_0_LFP1.xtf` | [ch.swisstopo.fixpunkte-lfp1](https://data.geo.admin.ch/browser/index.html#/collections/ch.swisstopo.fixpunkte-lfp1/items/fixpunkte-lfp1?.language=en) | [identify LFP1](https://api3.geo.admin.ch/rest/services/all/MapServer/identify?geometry=2580513,1169478&sr=2056&geometryFormat=geojson&geometryType=esriGeometryPoint&imageDisplay=1391,1070,96&layers=all:ch.swisstopo.fixpunkte-lfp1&mapExtent=312250,-77500,1007750,457500&returnGeometry=true&tolerance=5) |
-| Fixpunkte HFP1 | `FixpunkteLV_V1_0` | `dmav_V1_1/refdata/FixpunkteLV_V1_0_HFP1.xtf` | [ch.swisstopo.fixpunkte-hfp1](https://data.geo.admin.ch/browser/index.html#/collections/ch.swisstopo.fixpunkte-hfp1/items/fixpunkte-hfp1?.language=en) | [identify HFP1](https://api3.geo.admin.ch/rest/services/all/MapServer/identify?geometry=2617200,1169800&sr=2056&geometryFormat=geojson&geometryType=esriGeometryPoint&imageDisplay=1391,1070,96&layers=all:ch.swisstopo.fixpunkte-hfp1&mapExtent=312250,-77500,1007750,457500&returnGeometry=true&tolerance=5) |
-| Hoheitsgrenzen (Landesvermessung) | `HoheitsgrenzenLV_V1_0` | `dmav_V1_1/refdata/hoheitsgrenze-landesvermessung_2056.xtf` | [ch.swisstopo.hoheitsgrenze-landesvermessung](https://data.geo.admin.ch/browser/index.html#/collections/ch.swisstopo.hoheitsgrenze-landesvermessung?.language=en) | [identify Hoheitsgrenze](https://api3.geo.admin.ch/rest/services/all/MapServer/identify?geometry=2620000,1089000&sr=2056&geometryFormat=geojson&geometryType=esriGeometryPoint&imageDisplay=1391,1070,96&layers=all:ch.swisstopo.hoheitsgrenze-landesvermessung&mapExtent=312250,-77500,1007750,457500&returnGeometry=true&tolerance=5) |
-| Amtliches Ortschaftenverzeichnis mit PLZ und Perimeter | `OfficialIndexOfLocalities_V1_0` | `dmav_V1_1/refdata/OfficialIndexOfLocalities_V1_0.xtf` | [ch.swisstopo-vd.ortschaftenverzeichnis_plz](https://data.geo.admin.ch/browser/index.html#/collections/ch.swisstopo-vd.ortschaftenverzeichnis_plz/items/ortschaftenverzeichnis_plz?.language=en) | [identify Ortschaftenverzeichnis](https://api3.geo.admin.ch/rest/services/all/MapServer/identify?geometry=2617200,1169800&sr=2056&geometryFormat=geojson&geometryType=esriGeometryPoint&imageDisplay=1391,1070,96&layers=all:ch.swisstopo-vd.ortschaftenverzeichnis_plz&mapExtent=312250,-77500,1007750,457500&returnGeometry=true&tolerance=5) |
-| Fixpunkte AV Kategorie 2 (LFP2, HFP2) | `KGKCGC_FPDS2_V1_1` | `dmav_V1_1/refdata/fpds2_BE.xtf` (Kanton BE) | – (kantonal, siehe unten) | – |
+| Fixpunkte LFP1 | `FixpunkteLV_V2_0` | `dmav_V1_2/refdata/FixpunkteLV_V2_0_LFP1.xtf` | [ch.swisstopo.fixpunkte-lfp1](https://data.geo.admin.ch/browser/index.html#/collections/ch.swisstopo.fixpunkte-lfp1/items/fixpunkte-lfp1?.language=en) | [identify LFP1](https://api3.geo.admin.ch/rest/services/all/MapServer/identify?geometry=2580513,1169478&sr=2056&geometryFormat=geojson&geometryType=esriGeometryPoint&imageDisplay=1391,1070,96&layers=all:ch.swisstopo.fixpunkte-lfp1&mapExtent=312250,-77500,1007750,457500&returnGeometry=true&tolerance=5) |
+| Fixpunkte HFP1 | `FixpunkteLV_V2_0` | `dmav_V1_2/refdata/FixpunkteLV_V2_0_HFP1.xtf` | [ch.swisstopo.fixpunkte-hfp1](https://data.geo.admin.ch/browser/index.html#/collections/ch.swisstopo.fixpunkte-hfp1/items/fixpunkte-hfp1?.language=en) | [identify HFP1](https://api3.geo.admin.ch/rest/services/all/MapServer/identify?geometry=2617200,1169800&sr=2056&geometryFormat=geojson&geometryType=esriGeometryPoint&imageDisplay=1391,1070,96&layers=all:ch.swisstopo.fixpunkte-hfp1&mapExtent=312250,-77500,1007750,457500&returnGeometry=true&tolerance=5) |
+| Hoheitsgrenzen (Landesvermessung) | `HoheitsgrenzenLV_V1_0` | `dmav_V1_2/refdata/hoheitsgrenze-landesvermessung_2056.xtf` | [ch.swisstopo.hoheitsgrenze-landesvermessung](https://data.geo.admin.ch/browser/index.html#/collections/ch.swisstopo.hoheitsgrenze-landesvermessung?.language=en) | [identify Hoheitsgrenze](https://api3.geo.admin.ch/rest/services/all/MapServer/identify?geometry=2620000,1089000&sr=2056&geometryFormat=geojson&geometryType=esriGeometryPoint&imageDisplay=1391,1070,96&layers=all:ch.swisstopo.hoheitsgrenze-landesvermessung&mapExtent=312250,-77500,1007750,457500&returnGeometry=true&tolerance=5) |
+| Amtliches Ortschaftenverzeichnis mit PLZ und Perimeter | `OfficialIndexOfLocalities_V1_0` | `dmav_V1_2/refdata/OfficialIndexOfLocalities_V1_0.xtf` | [ch.swisstopo-vd.ortschaftenverzeichnis_plz](https://data.geo.admin.ch/browser/index.html#/collections/ch.swisstopo-vd.ortschaftenverzeichnis_plz/items/ortschaftenverzeichnis_plz?.language=en) | [identify Ortschaftenverzeichnis](https://api3.geo.admin.ch/rest/services/all/MapServer/identify?geometry=2617200,1169800&sr=2056&geometryFormat=geojson&geometryType=esriGeometryPoint&imageDisplay=1391,1070,96&layers=all:ch.swisstopo-vd.ortschaftenverzeichnis_plz&mapExtent=312250,-77500,1007750,457500&returnGeometry=true&tolerance=5) |
+| Fixpunkte AV Kategorie 2 (LFP2, HFP2) | `KGKCGC_FPDS2_V1_1` | `dmav_V1_2/refdata/fpds2_BE.xtf` (Kanton BE) | – (kantonal, siehe unten) | – |
+
+**FixpunkteLV_V2_0 (ab DMAV V1.2):** Gegenüber `FixpunkteLV_V1_0` liegt jede Klasse in einem eigenen Topic/Basket (`FixpunkteLV_LFP1`, `FixpunkteLV_HFP1`, `FixpunkteLV_LSN`). Constraints in den Validierungsmodellen referenzieren daher z.B. `FixpunkteLV_V2_0.FixpunkteLV_LFP1.LFP1`. Die STAC-Downloads (`fixpunkte-lfp1_2056_5728.xtf.zip`, `fixpunkte-hfp1_2056_5728.xtf.zip`) enthalten je eine Datei `FixpunkteLV_V2_0.xtf`, die im Repo als `FixpunkteLV_V2_0_LFP1.xtf` bzw. `FixpunkteLV_V2_0_HFP1.xtf` abgelegt ist.
 
 **Fixpunkte Kategorie 2:** Diese Daten liegen in der Zuständigkeit der Kantone und werden **nicht** über data.geo.admin.ch angeboten, sondern über den Geodienst der Kantone ([geodienste.ch](https://www.geodienste.ch)) (FAQ 4.8 / 4.11).
 

@@ -2,7 +2,7 @@ INTERLIS 2.4;
 
 MODEL DMAV_V1_0_HoheitsgrenzenAV_Validierung (de) 
 AT "https://www.kgk-cgc.ch/" 
-VERSION "2025-03-30" =
+VERSION "2026-12-07" =
   
 IMPORTS UNQUALIFIED INTERLIS;
 IMPORTS UNQUALIFIED Text_V2;
@@ -20,7 +20,7 @@ IMPORTS DMAV_HoheitsgrenzenAV_V1_0;
 IMPORTS DMAV_Toleranzstufen_V1_1;
 IMPORTS DMAV_Gebaeudeadressen_V1_1;
 IMPORTS KGKCGC_FPDS2_V1_1;
-IMPORTS FixpunkteLV_V1_0;
+IMPORTS FixpunkteLV_V2_0;
 IMPORTS Gemeinden95_V1_0;
 
     VIEW TOPIC HoheitsgrenzenAV_Validierung = 

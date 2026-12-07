@@ -2,7 +2,7 @@ INTERLIS 2.4;
 
 MODEL DMAV_V1_1_Grundstuecke_Validierung (de) 
 AT "https://www.kgk-cgc.ch/" 
-VERSION "2025-03-30" =
+VERSION "2026-12-07" =
   
 IMPORTS UNQUALIFIED INTERLIS;
 IMPORTS UNQUALIFIED Text_V2;
@@ -20,7 +20,7 @@ IMPORTS DMAV_HoheitsgrenzenAV_V1_0;
 IMPORTS DMAV_Toleranzstufen_V1_1;
 IMPORTS DMAV_Gebaeudeadressen_V1_1;
 IMPORTS KGKCGC_FPDS2_V1_1;
-IMPORTS FixpunkteLV_V1_0;
+IMPORTS FixpunkteLV_V2_0;
 
      VIEW TOPIC Grundstuecke_Validierung = 
     DEPENDS ON DMAV_Grundstuecke_V1_1.Grundstuecke;
@@ -138,7 +138,7 @@ IMPORTS FixpunkteLV_V1_0;
                                                 Elements_V1_0.valuesOfPathAnyStructure(ObjectPool_V1_0.allObjects(>DMAV_Grundstuecke_V1_1.Grundstuecke.Grenzpunkt), "Geometrie"),
                                                 Elements_V1_0.valuesOfPathAnyStructure(ObjectPool_V1_0.allObjects(>DMAV_FixpunkteAVKategorie3_V1_1.FixpunkteAVKategorie3.LFP3), "Geometrie")),
                                                 Elements_V1_0.valuesOfPathAnyStructure(ObjectPool_V1_0.filter(ObjectPool_V1_0.allObjects(>KGKCGC_FPDS2_V1_1.FPDS2.FixpunktVersion),"NOT(DEFINED(UntergegangenAm))"), "Geometrie")),
-                                                Elements_V1_0.valuesOfPathAnyStructure(ObjectPool_V1_0.allObjects(>FixpunkteLV_V1_0.FixpunkteLV.LFP1), "Geometrie")), UNDEFINED))
+                                                Elements_V1_0.valuesOfPathAnyStructure(ObjectPool_V1_0.allObjects(>FixpunkteLV_V2_0.FixpunkteLV_LFP1.LFP1), "Geometrie")), UNDEFINED))
                 );
 
         END v_SelbstaendigesDauerndesRecht;

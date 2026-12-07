@@ -1,5 +1,5 @@
 # DMAV Validierung mit ilivalidator
-Umsetzung der offiziellen Prüfregeln zum Datenmodell der Amtlichen Vermessung (DMAV) Version 1.1 mit ilivalidator. In diesem Projekt werden folgende zwei Arten von Constraints für DMAV-Modelle mit ilivalidator geprüft:
+Umsetzung der offiziellen Prüfregeln zum Datenmodell der Amtlichen Vermessung (DMAV) Version 1.2 mit ilivalidator. In diesem Projekt werden folgende zwei Arten von Constraints für DMAV-Modelle mit ilivalidator geprüft:
 * native INTERLIS-Constraints: direkt in den Modellen formulierte Constraints
 * nicht-native INTERLIS-Constraints: in zusätzlichen Validierungsmodellen werden weitere Constraints formuliert. Es bestehen folgende zusätzlichen Modelle:
   * DMAV_V1_1_Bodenbedeckung_Validierung
@@ -24,14 +24,14 @@ repositories/                   lokales Modell- und Daten-Repository (--modeldir
   ilimodels.xml                 Modellverzeichnis (generiert mit ilimanager)
   ilidata.xml                   Verzeichnis der Konfigurationen und Referenzdaten (ilidata:<id>)
   refdata_mapping.xtf           Zuordnung Topic/Scope --> Referenzdaten
-  dmav_V1_1/
+  dmav_V1_2/
     *_MetaConfig_*.ini          Einstiegspunkte für --metaConfig
     *_Config_*.ini              ilivalidator-Konfiguration (additionalModels, Meldungstexte)
-    official_models/            offizielle DMAV-Modelle V1.1 und Webdienst-Modelle
+    official_models/            offizielle DMAV-Modelle V1.2 und Webdienst-Modelle
     validation_models/          zusätzliche Validierungsmodelle
     internal_models/            Hilfsmodelle (Funktionen, RefData, GWR)
     refdata/                    Referenzdaten (Webdienstdaten)
-data/dmav_V1_1/test_data/       Testdatensätze (Logs unter logs/, nicht versioniert)
+data/dmav_V1_2/test_data/       Testdatensätze (Logs unter logs/, nicht versioniert)
 notes/                          Arbeitsnotizen und Dokumentation
 ```
 Details zur Konfigurationskette (MetaConfig, Config, ilidata, Referenzdaten) siehe [notes/Doku_ConfigRefData.md](notes/Doku_ConfigRefData.md).
@@ -40,13 +40,13 @@ Es stehen zwei Profile zur Verfügung:
 
 | Profil | MetaConfig | Inhalt |
 |--------|------------|--------|
-| plain | `DMAV_V1_1_Validierung_MetaConfig_plain.ini` | nur INTERLIS-Struktur und native Constraints |
-| mit Zusatzregeln | `DMAV_V1_1_Validierung_MetaConfig_with_additional_rules.ini` | zusätzlich alle Validierungsmodelle, Referenzdaten und GWR-Prüfungen |
+| plain | `DMAV_V1_2_Validierung_MetaConfig_plain.ini` | nur INTERLIS-Struktur und native Constraints |
+| mit Zusatzregeln | `DMAV_V1_2_Validierung_MetaConfig_with_additional_rules.ini` | zusätzlich alle Validierungsmodelle, Referenzdaten und GWR-Prüfungen |
 
 ## Installation
 Unter [Releases](https://github.com/geowerkstatt/DMAV_ilivalidator/releases) befinden sich die aktuellsten Lieferobjekte. Diese können für eine lokale Installation verwendet werden. Dazu müssen die Dateien heruntergeladen und in einem Verzeichnis mit Lese- und Schreibrechten entzippt werden.
 
-Alternativ kann das Repository geklont werden. Das amtliche Ortschaftenverzeichnis (`OfficialIndexOfLocalities_V1_0.xtf`) ist aufgrund der Dateigrösse nicht versioniert und muss separat nach `repositories/dmav_V1_1/refdata/` heruntergeladen werden (Bezugsquellen siehe [notes/Doku_ConfigRefData.md](notes/Doku_ConfigRefData.md#download-der-webdienstdaten)).
+Alternativ kann das Repository geklont werden. Das amtliche Ortschaftenverzeichnis (`OfficialIndexOfLocalities_V1_0.xtf`) ist aufgrund der Dateigrösse nicht versioniert und muss separat nach `repositories/dmav_V1_2/refdata/` heruntergeladen werden (Bezugsquellen siehe [notes/Doku_ConfigRefData.md](notes/Doku_ConfigRefData.md#download-der-webdienstdaten)).
 
 ### Systemvoraussetzungen
 Systemvoraussetzungen: https://github.com/claeis/ilivalidator/blob/master/docs/ilivalidator.rst#laufzeitanforderungen
@@ -55,15 +55,15 @@ Für die GWR-Prüfungen wird zusätzlich ein Internetzugang benötigt: Das Plugi
 
 ### Anforderungen an XTF-Datei
 siehe auch Abschnitt [Offene Punkte](#offene-punkte--abgrenzung-der-aktuellen-umsetzung)
-* Kompatibel mit den aktuellen Modellen sein (gemäss `repositories/dmav_V1_1/official_models`)
-* Für die modellübergreifenden Tests müssen alle Topics aus dem Modell `DMAVTYM_Alles_V1_1` im Lieferumfang enthalten sein
+* Kompatibel mit den aktuellen Modellen sein (gemäss `repositories/dmav_V1_2/official_models`)
+* Für die modellübergreifenden Tests müssen alle Topics aus dem Modell `DMAVTYM_Alles_V1_2` im Lieferumfang enthalten sein
 * Webdienstdaten müssen nicht im Lieferumfang enthalten sein; sie werden über `refdata_mapping.xtf` als Referenzdaten eingebunden
 
 ### Aufruf
 **Profil plain**
 ```
-java -jar ilitools\ilivalidator-1.15.1-INTERNAL-GEOWERKSTATT-SNAPSHOT.jar ^
-  --metaConfig repositories\dmav_V1_1\DMAV_V1_1_Validierung_MetaConfig_plain.ini ^
+java -jar ilitools\ilivalidator-1.15.2-INTERNAL-GEOWERKSTATT-SNAPSHOT.jar ^
+  --metaConfig repositories\dmav_V1_2\DMAV_V1_2_Validierung_MetaConfig_plain.ini ^
   --modeldir repositories ^
   --log [logDir]\MyXTF.log ^
   [myXTFDir]\MyXTF.xtf
@@ -71,8 +71,8 @@ java -jar ilitools\ilivalidator-1.15.1-INTERNAL-GEOWERKSTATT-SNAPSHOT.jar ^
 
 **Profil mit Zusatzregeln**
 ```
-java --enable-native-access=ALL-UNNAMED -jar ilitools\ilivalidator-1.15.1-INTERNAL-GEOWERKSTATT-SNAPSHOT.jar ^
-  --metaConfig repositories\dmav_V1_1\DMAV_V1_1_Validierung_MetaConfig_with_additional_rules.ini ^
+java --enable-native-access=ALL-UNNAMED -jar ilitools\ilivalidator-1.15.2-INTERNAL-GEOWERKSTATT-SNAPSHOT.jar ^
+  --metaConfig repositories\dmav_V1_2\DMAV_V1_2_Validierung_MetaConfig_with_additional_rules.ini ^
   --refmapping [repoDir]\repositories\refdata_mapping.xtf ^
   --scope [BFS-Nr] ^
   --modeldir repositories ^
@@ -96,9 +96,9 @@ Bugs und Featurewünsche zur Validierung von DMAV mit ilivalidator können in de
 ## Offene Punkte / Abgrenzung der aktuellen Umsetzung
 * **GWR-Constraints:** teilweise umgesetzt (Plugin `ilivalid-gwr`, Snapshot-Version). Einzelne Prüfungen sind noch in Arbeit bzw. im Validierungsmodell auskommentiert.
 * **Referenzdaten:** in `refdata_mapping.xtf` sind aktuell nur Einträge für die Testgemeinde (Scope 449) erfasst. Für weitere Gemeinden müssen entsprechende Einträge und Referenzdaten ergänzt werden.
-* **Webdienstdaten:** werden als statische Dateien (`repositories/dmav_V1_1/refdata/`) eingebunden, nicht direkt über die Webdienste. Aktualisierungen müssen manuell nachgeführt werden.
+* **Webdienstdaten:** werden als statische Dateien (`repositories/dmav_V1_2/refdata/`) eingebunden, nicht direkt über die Webdienste. Aktualisierungen müssen manuell nachgeführt werden.
 * **Grenztests mit Referenzdaten** (Hoheitsgrenzen Landesvermessung): Referenzdaten sind eingebunden, Prüfungen noch nicht umgesetzt.
-* Die benötigte ilivalidator-Version ist eine interne Snapshot-Version (`ilivalidator-1.15.1-INTERNAL-GEOWERKSTATT-SNAPSHOT`).
+* Die benötigte ilivalidator-Version ist eine interne Snapshot-Version (`ilivalidator-1.15.2-INTERNAL-GEOWERKSTATT-SNAPSHOT`).
 
 ## Quellen
 * Repository der Validierungsmodelle: https://github.com/geostandards-ch/DMAV-Validierungsmodell
