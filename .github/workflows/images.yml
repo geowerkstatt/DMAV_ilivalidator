@@ -1,15 +1,12 @@
 name: Publish images
 
 on:
-  push:
-    branches:
-      - publishImage
   release:
     types: [published]
   workflow_dispatch:
     inputs:
       version:
-        description: Release version, for example 0.1.1. Only from main. Leave empty to tag the images with the branch name.
+        description: Release version, for example 0.2.0. Always a new one. Only from main. Leave empty to tag the images with the branch name.
         required: false
         type: string
 
@@ -58,7 +55,7 @@ jobs:
 
           if [ -n "$version" ]; then
             if ! [[ "$version" =~ $version_pattern ]]; then
-              echo "::error::Invalid version. Use the form 0.1.1 or v0.1.1."
+              echo "::error::Invalid version. Use the form 0.2.0 or v0.2.0."
               exit 1
             fi
             {
